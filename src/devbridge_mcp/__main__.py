@@ -1,3 +1,4 @@
+"""Run the MCP server locally over stdio."""
 from .server import mcp
 
 if __name__ == "__main__":
