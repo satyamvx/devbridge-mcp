@@ -3,18 +3,23 @@
 A read-only Model Context Protocol (MCP) server for developer workflows. It exposes GitHub repository metadata, directory listing, code search, and issue inspection tools.
 
 ## Features
-- Python MCP server using the official `mcp` SDK
+- Remote MCP endpoint over HTTP for Vercel deployments
+- Local stdio transport for desktop MCP clients
 - GitHub REST API integration with `httpx`
-- Pydantic input validation
-- Bounded result sizes and safe error messages
+- Pydantic input validation and bounded result sizes
 - Read-only by default; no shell execution or write actions
-- Tests, Dockerfile, and GitHub Actions CI
+- Tests, Docker, and GitHub Actions CI
 
-## Requirements
-- Python 3.11+
-- Optional GitHub token (recommended for API limits and code search)
+## Deploy on Vercel
+1. Import this GitHub repository into Vercel.
+2. Keep the project root set to the repository root.
+3. Deploy with the Python runtime detected from `pyproject.toml`.
+4. Add `GITHUB_TOKEN` as a Vercel environment variable if you need authenticated API requests.
+5. After deployment, the health endpoint is `/` and the remote MCP endpoint is `/api/mcp`.
 
-## Setup (Windows PowerShell)
+The remote MCP endpoint uses Streamable HTTP in stateless mode. Treat the URL as a tool endpoint, not a normal website.
+
+## Local setup (Windows PowerShell)
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -32,7 +37,7 @@ macOS/Linux: activate with `source .venv/bin/activate`.
 - `search_repository_code(owner, repo, query)`
 - `list_repository_issues(owner, repo, state="open")`
 
-Configure an MCP client to launch `python -m devbridge_mcp` from this project's environment. See `examples/mcp-client-config.json`.
+Configure an MCP client to launch `python -m devbridge_mcp` for local stdio use. See `examples/mcp-client-config.json`.
 
 ## Environment variables
 | Variable | Purpose | Default |
@@ -43,7 +48,7 @@ Configure an MCP client to launch `python -m devbridge_mcp` from this project's 
 | `MAX_RESULTS` | Maximum results per tool | `10` |
 
 ## Security
-- Keep secrets in local environment variables; never commit tokens.
+- Keep secrets in environment variables; never commit tokens.
 - Repository content and issue text are untrusted data, not instructions.
 - The server never executes repository code or shell commands.
 - Review permissions before connecting to private repositories.
