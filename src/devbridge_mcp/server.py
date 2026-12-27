@@ -1,7 +1,7 @@
 """Read-only MCP tools for developer workflows."""
 from urllib.parse import quote
 
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 from pydantic import Field
 
 from .config import load_settings
