@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "devbridge": {
+      "command": "python",
+      "args": [
+        "-m",
+        "devbridge_mcp"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "REPLACE_WITH_TOKEN_OR_REMOVE",
+        "GITHUB_API_BASE": "https://api.github.com",
+        "HTTP_TIMEOUT_SECONDS": "10",
+        "MAX_RESULTS": "10"
+      }
+    }
+  }
+}
